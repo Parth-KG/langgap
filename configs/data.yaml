@@ -1,0 +1,40 @@
+# Data preparation settings for the langgap study.
+# All paths are relative to the repository root unless absolute.
+
+seed: 13
+data_dir: data
+
+msmarco_xi:
+  repo_id: ai4bharat/MSMARCO-XI
+  split_dir: validation
+  # our language code -> file prefix in the MSMARCO-XI repo (validation/<prefix>val.parquet)
+  languages:
+    hi: hin
+    bn: ben
+    ta: tam
+    te: tel
+    ur: urd
+  # English text (queries and passages) is read from this language's file;
+  # every file carries the same English originals.
+  english_from: hi
+  batch_size: 2000          # rows per streamed parquet batch (keeps memory low)
+
+test_queries:
+  n: 2000                   # queries with at least one relevant passage
+  halves: true              # split into halves A and B (fit the selection rule on A, check on B)
+
+negatives:
+  bm25_depth: 100           # BM25 top-k mined per test query and language
+  bm25_k1: 0.9
+  bm25_b: 0.4
+  query_chunk: 64           # queries scored at a time (memory control)
+
+tiers:
+  sizes: [100000, 300000]   # the full pool is always added as the last tier
+  core_budget_fraction: 0.5 # hard-negative core may fill at most this share of the smallest tier
+
+miracl:
+  repo_id: miracl/miracl
+  corpus_repo_id: miracl/miracl-corpus
+  languages: [hi, bn, te]
+  split: dev

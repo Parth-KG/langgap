@@ -1,0 +1,28 @@
+# Data, downloads, built collection, result files and generated tables: not in git (see README, "Data")
+data/*
+!data/.gitkeep
+!data/CHECKSUMS.txt
+
+# Personal notes, drafts, decks, old snapshots and anything else not needed to reproduce the results
+archive/
+
+# Caches, environments, editors, OS files
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+.idea/
+.vscode/
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Working files
+_transfer/
+*.tmp
+*.tmp.npy

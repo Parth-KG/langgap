@@ -1,0 +1,8 @@
+streamlit>=1.50
+faiss-cpu>=1.11
+torch>=2.6
+transformers>=4.45
+numpy
+pandas
+pyarrow
+pyyaml

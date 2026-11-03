@@ -1,0 +1,19 @@
+# Python 3.13. Packages imported by langgap/ (data, analysis, experiments), scripts/ and tests/, pinned to the
+# environment in which the full rebuild from the result files and the test suite passed (3 Nov 2026).
+# Every pin has a macOS arm64 wheel for Python 3.13 (faiss-cpu needs macOS 14 or later).
+# Not listed: torch, transformers, sentence-transformers and unbabel-comet (encoding and translation scores ran
+# on Kaggle GPUs; those notebooks install them), and streamlit (the recommender app, see app/requirements.txt).
+faiss-cpu==1.15.1
+huggingface_hub==2.4.0
+matplotlib==3.11.2
+numpy==2.5.3
+openpyxl==3.1.5
+pandas==3.0.5
+pyarrow==26.0.0
+pytest==9.1.1
+PyYAML==6.0.3
+scikit-learn==1.9.1
+scipy==1.18.1
+statsmodels==0.15.0
+tabulate==0.10.0
+threadpoolctl==3.7.0
