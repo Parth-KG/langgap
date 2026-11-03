@@ -81,7 +81,7 @@ langgap/
 notebooks/       the nine Kaggle notebooks that produced the result files; each embeds the code it runs
 scripts/         reproduce.sh, verify_checksums.py, fetch_data.sh, and the builders of the notebooks
 tests/           tests on synthetic replicas of every step
-app/             a small recommender that suggests a compression setting per language (optional)
+app/             recommender: suggests an index and compression setting for your encoder, languages and RAM
 configs/         data.yaml: seed, languages, tier sizes, BM25 parameters
 figures/         the figures shown in this README (copied here by reproduce.sh)
 data/            not in git: downloads, the built collection and the result files (CHECKSUMS.txt is)
@@ -101,8 +101,8 @@ python -m pytest -q                      # about 3 minutes
 
 The pins cover what the code imports for building the collection, analysis and tests; all have macOS arm64 wheels
 (`faiss-cpu` needs macOS 14 or later). Encoding needs GPUs and ran on Kaggle; those notebooks install their own
-packages (torch, transformers, sentence-transformers, unbabel-comet). The recommender has its own
-`app/requirements.txt`.
+packages (torch, transformers, sentence-transformers, unbabel-comet). The recommender adds Streamlit
+(`app/requirements.txt`).
 
 ## Data and models
 
@@ -139,6 +139,16 @@ This scores every result zip and runs every analysis in order, writing tables to
 bash scripts/fetch_data.sh
 bash scripts/reproduce.sh data
 ```
+
+The recommender reads `data/results/app/evidence.csv`, which `reproduce.sh` builds from the analysis outputs:
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/recommender_app.py
+```
+
+It chooses a setting on the 1,000 tuning queries (half A) with a safety margin, checks it on the 1,000 reporting
+queries (half B), and shows per language the nDCG@10 change and how often answers drop out of the top 10.
 
 The Kaggle runs that produced the result zips (encoding on 2 × T4 GPUs; index runs on 4-thread CPUs) are listed in
 `REPRODUCE.md` with each notebook's inputs and run time. Notebooks with a builder in `scripts/` are regenerated

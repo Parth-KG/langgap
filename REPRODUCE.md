@@ -89,6 +89,7 @@ on CPU. All need Internet on (package and model downloads); `translation_qe.ipyn
 | 9 | `batch4 ids`, `score`, `batch4 analyse` | `batch4/` (H1–H3: mE5-large, Qwen3, Assamese, Odia); figure `batch4_dose` | 3.4 min |
 | 10 | `translation` (`qe.zip`) | `translation/` (H5a, H5a-K, H5b, decision rule) | 42 s |
 | 11 | `score` shared-codec runs, `shared_codec` | `shared/`, `shared_codec/` (H6a, H6b) | 1.6 min |
+| 12 | `app.build_evidence` | `app/evidence.csv` (the recommender's evidence table) | 0.5 min |
 
 ## Check
 

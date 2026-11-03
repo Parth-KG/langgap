@@ -74,6 +74,8 @@ step "translation (H5a, H5a-K, H5b)" $PY -m langgap.analysis.translation --resul
 # batch 6: shared-index codecs
 step "score: shared-codec runs" $PY -m langgap.analysis.score --runs $R/shared.zip --ids $R/ids --out $R/shared
 step "shared codec (H6a, H6b)" $PY -m langgap.analysis.shared_codec --results $R --per-query $R/shared/per_query.parquet
+# evidence table for the recommender app (app/recommender_app.py)
+step "recommender evidence" $PY -m app.build_evidence --results $R
 # the figures shown in README.md, copied to the tracked figures/ folder
 step "README figures" mkdir -p figures
 for f in joint_gap_bge-m3_950k memory_vs_loss_950k; do cp "$R/figures/$f.png" "figures/$f.png"; done

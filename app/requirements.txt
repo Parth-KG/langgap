@@ -1,8 +1,3 @@
-streamlit>=1.50
-faiss-cpu>=1.11
-torch>=2.6
-transformers>=4.45
-numpy
-pandas
-pyarrow
-pyyaml
+# The recommender: the main requirements plus Streamlit (Python 3.13; macOS arm64 wheel available).
+-r ../requirements.txt
+streamlit==1.66.1
