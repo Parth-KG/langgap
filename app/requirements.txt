@@ -1,3 +1,7 @@
-# The recommender: the main requirements plus Streamlit (Python 3.13; macOS arm64 wheel available).
--r ../requirements.txt
+# The recommender app only (Python 3.13). The app itself needs Streamlit, NumPy and pandas;
+# pyarrow is for app/build_evidence.py, which reads the per-query result files.
+# The full analysis environment is ../requirements.txt.
 streamlit==1.66.1
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.0
